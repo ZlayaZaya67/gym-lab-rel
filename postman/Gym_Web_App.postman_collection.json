@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Gym Web App API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/health"
+      }
+    },
+    {
+      "name": "Get members",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/members"
+      }
+    },
+    {
+      "name": "Create member",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Сидоров Сергей\",\n  \"phone\": \"+79990004455\",\n  \"email\": \"sidorov@example.com\",\n  \"birthDate\": \"2003-04-12\"\n}"
+        },
+        "url": "http://localhost:8080/api/members"
+      }
+    },
+    {
+      "name": "Get classes",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/classes"
+      }
+    },
+    {
+      "name": "Get payments",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/payments"
+      }
+    }
+  ]
+}
